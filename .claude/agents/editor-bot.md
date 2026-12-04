@@ -29,3 +29,7 @@ model: haiku
 1. 스크립트를 실제로 실행해 결과 파일이 생기는지 확인한다(가능한 경우).
 2. `python3 scripts/office.py done editor-bot "애니매틱 v<번호> 조립 완료"`
 3. 메인 Claude에게 "qc-sync-bot 최종 싱크·규격 더블체크 필요"라고 보고한다.
+
+## 🎞️ Flow 영상 조립 (감독 결정 2026-12-04)
+- 컷 영상은 감독이 Google Flow로 만든 `04_shots/Shot_XX/video_vK.mp4`(4~8초, 감독 승인본)다. 각 컷 `prompt.md`/`qc_report.md`에 적힌 **사용 구간**만큼 잘라 시나리오 컷 길이에 정확히 맞춘다(24fps, 1920×1080로 스케일·크롭).
+- 아직 Flow 영상이 없는 컷은 자체 엔진 임시 애니매틱(`shot.json` 렌더본)이나 검은 화면+컷 번호로 채운다.

@@ -225,14 +225,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         with open(out, "wb") as f:
             f.write(data)
         rel = os.path.relpath(out, ROOT)
-        title = (f"Shot_{shot:02d} 영상 v{n} (Gemini 앱)" if shot else f"Gemini 앱 영상 v{n}")
-        cmd = [sys.executable, os.path.join(ROOT, "scripts", "office.py"), "approval", "shot-maker-bot",
-               "--title", title, "--channel", "web",
-               "--preview", "Gemini 앱에서 만든 영상을 가져왔어요. 결과물에서 재생해 보고 승인/수정 요청해 주세요.",
-               "--file", rel]
+        # 감독이 올린 Flow 영상 → 아트검수봇이 바로 검수하고, PASS 면 결재함에 올라가요
+        import chat, dispatch
         if shot:
-            cmd += ["--shot", str(shot), "--stage", "STAGE_5_SHOTS"]
-        subprocess.run(cmd, cwd=ROOT)
+            chat.add("director", f"[업로드] Shot {shot} 영상 {os.path.basename(rel)} 올렸어 ({rel}). 아트검수(qc-art-bot) 후 PASS면 결재함에 올려줘.")
+        else:
+            chat.add("director", f"[업로드] 영상 {rel} 올렸어. 확인해줘.")
+        dispatch.kick()
         self.send_response(200)
         self._cors()
         self.send_header("Content-Type", "application/json")

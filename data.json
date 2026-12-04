@@ -11,7 +11,7 @@
     "energy_daily_budget_tokens": 300000,
     "energy_warning_percent": 85
   },
-  "updated_at": "2026-12-04T11:21:07+09:00",
+  "updated_at": "2026-12-04T11:40:09+09:00",
   "teams": [
     {
       "id": "art-audio",
@@ -107,9 +107,9 @@
       "id": "shot-maker-bot",
       "name": "컷제작봇",
       "team": "production",
-      "role": "애니메이터 · 자체 엔진 영상 렌더",
-      "status": "done",
-      "current_task": "Shot_02 영상 v4 렌더",
+      "role": "Flow 프롬프트 디렉터",
+      "status": "working",
+      "current_task": "Shot_03 프롬프트 작성 중 ✍️",
       "usage": {
         "date": "2026-12-04",
         "tokens_today": 213148,
@@ -134,11 +134,11 @@
       "name": "아트검수봇",
       "team": "qc",
       "role": "화풍·캐릭터 검수",
-      "status": "done",
-      "current_task": "Shot_01 v3(몽글) 아트 검수 PASS",
+      "status": "idle",
+      "current_task": "재작업 대기",
       "usage": {
         "date": "2026-12-04",
-        "tokens_today": 463646,
+        "tokens_today": 585052,
         "source": "transcripts"
       }
     },
@@ -804,6 +804,90 @@
       "employee": "shot-maker-bot",
       "type": "note",
       "text": "결재함 등록: Shot_01 영상 v3 · 몽글 화풍 (수정 요청 '질감이 별로야' 반영)"
+    },
+    {
+      "time": "2026-12-04T11:21:44+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_02 v5 아트 검수 중"
+    },
+    {
+      "time": "2026-12-04T11:21:48+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_01 v4 질감 검수 중"
+    },
+    {
+      "time": "2026-12-04T11:22:25+09:00",
+      "employee": "qc-art-bot",
+      "type": "done",
+      "text": "Shot_02 v5 아트 검수 PASS"
+    },
+    {
+      "time": "2026-12-04T11:22:34+09:00",
+      "employee": "shot-maker-bot",
+      "type": "note",
+      "text": "결재함 등록: Shot_01 영상 v4 · 질감 개선 (수채+색연필 texture)"
+    },
+    {
+      "time": "2026-12-04T11:22:40+09:00",
+      "employee": "shot-maker-bot",
+      "type": "note",
+      "text": "결재함 등록: Shot_02 영상 v5 · 빈 책상 → 뱁새 착지 (자체 엔진)"
+    },
+    {
+      "time": "2026-12-04T11:22:43+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_01 v4 질감 개선 · Shot_02 v5 렌더 → 결재함"
+    },
+    {
+      "time": "2026-12-04T11:23:14+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_02 몽글 화풍으로 다시 렌더 중"
+    },
+    {
+      "time": "2026-12-04T11:23:16+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_02 몽글 화풍 재렌더"
+    },
+    {
+      "time": "2026-12-04T11:23:46+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_02 영상 v6 렌더 (몽글)"
+    },
+    {
+      "time": "2026-12-04T11:24:45+09:00",
+      "employee": "shot-maker-bot",
+      "type": "decision",
+      "text": "감독 반려: Shot_01 영상 v3 · 몽글 화풍 (수정 요청 '질감이 별로야' 반영) — 별로야 그냥 컷3 가져와 프롬프트"
+    },
+    {
+      "time": "2026-12-04T11:25:03+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_03 프롬프트 작성 중 ✍️"
+    },
+    {
+      "time": "2026-12-04T11:26:08+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_03 프롬프트 검수 중"
+    },
+    {
+      "time": "2026-12-04T11:26:50+09:00",
+      "employee": "qc-art-bot",
+      "type": "note",
+      "text": "Shot_03 REJECT — 네거티브 형광 모순, 다음 컷 언급"
+    },
+    {
+      "time": "2026-12-04T11:40:09+09:00",
+      "employee": "shot-maker-bot",
+      "type": "decision",
+      "text": "감독 반려: Shot_01 영상 v3 · 몽글 화풍 (수정 요청 '질감이 별로야' 반영) — 별로야"
     }
   ],
   "approvals": [
@@ -1089,14 +1173,16 @@
         "01_bible/style_mongle.md",
         "04_shots/Shot_01/qc_report.md"
       ],
-      "status": "pending",
-      "created_at": "2026-12-04T11:21:07+09:00"
+      "status": "rejected",
+      "created_at": "2026-12-04T11:21:07+09:00",
+      "decided_at": "2026-12-04T11:40:09+09:00",
+      "director_note": "별로야"
     }
   ],
   "usage_summary": {
-    "updated_at": "2026-12-04T11:19:45+09:00",
+    "updated_at": "2026-12-04T11:25:29+09:00",
     "total_tokens_today": null,
     "source": "transcripts",
-    "files_scanned": 37
+    "files_scanned": 43
   }
 }

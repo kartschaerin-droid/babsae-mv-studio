@@ -12,7 +12,7 @@
 - **분량**: 120초 내외, 25샷 구성 목표
   - 단, `00_inputs/`의 **실제 음원 길이와 기획안이 최우선 기준**이다. 숫자가 다르면 실제 음원/기획안을 따른다.
 - **주인공**: 안경과 사원증을 착용한 **순백색 뱁새**
-- **화풍 (v2, 감독 지시 2026-12-04)**: **몽글몽글한 파스텔 그림책 애니메이션** — 납작한 파스텔 면, 둥근 모서리, 따뜻한 갈색 손그림 선, 부드러운 빛 번짐. 상세: **`01_bible/style_mongle.md`** (모든 직원 필독, 이전 수채화·색연필·종이 질감은 폐기)
+- **화풍 (v3 최종, 감독 지시 2026-12-04)**: **손으로 그린 극장판 2D 애니메이션 질감** — 깊이감 있는 페인팅 배경, 창가 자연광, 차가운 그늘과 따뜻한 하이라이트, 은은한 헤이즈, 차분한 영화적 카메라. 상세: **`01_bible/style_flow.md`** (모든 직원 필독. v1 수채·v2 몽글은 폐기)
 - **캐릭터 확정 (2026-12-04)**: `01_bible/character_master.png`(= `00_inputs/캐릭터시트.webp`)가 유일한 최종 디자인. 모든 컷 프롬프트는 이 시트를 첨부하고 `gemini_prompt_pack.md` 고정 블록을 원문 그대로 쓴다. 캐릭터를 바꾸는 지시는 감독만 할 수 있다.
 - **감독**: 사용자. "감독"의 명시적 승인만이 단계를 넘기는 유일한 근거다.
 
@@ -24,15 +24,16 @@
 | **Stage 2** 음원 정밀 분석 | `audio-bot` | `scripts/analyze_audio.py` 실행 → `02_preprod/audio_analysis.json`, `audio_cue_sheet.md`, `waveform_map.png` | — | 감독 확인 → `audio_analysis_done: true` |
 | **Stage 3** 분·초 정밀 시나리오 | `scenario-bot` | `02_preprod/scenario_timecode.csv` | `qc-sync-bot` 더블체크 | 감독 승인 → `scenario_approved: true` |
 | **Stage 4** 스토리보드 콘티 | `conti-bot` | `02_preprod/storyboard_25shots.md` | `qc-art-bot` 더블체크 | 감독 승인 → `storyboard_approved: true` |
-| **Stage 5** 정밀 컷 제작 (1컷씩 반복) | `shot-maker-bot`(애니메이터) | `04_shots/Shot_XX/shot.json` → `video_vN.mp4` (자체 엔진) | `qc-art-bot` 자동 선검수 | 감독 승인 → 해당 컷 `APPROVED` |
+| **Stage 5** 정밀 컷 제작 (1컷씩 반복) | `shot-maker-bot`(Flow 프롬프트 디렉터) | `04_shots/Shot_XX/prompt.md` → 감독이 Google Flow로 생성·업로드한 `video_vN.mp4` | `qc-art-bot` 자동 선검수 | 감독 승인 → 해당 컷 `APPROVED` |
 | **Stage 6** 최종 편집·조립 | `editor-bot` | `05_postprod/build_animatic.sh`, `timeline.xml` | `qc-sync-bot` 최종 싱크·규격 더블체크 | 감독 최종 승인 |
 
 - **두 갈래로 동시에 진행한다 (감독 지시, 2026-12-04):**
   - 아트 갈래: Stage 1 바이블
   - 타이밍 갈래: Stage 2 음원 → Stage 3 시나리오 → Stage 4 콘티 (바이블 승인을 기다리지 않는다)
   - 두 갈래가 만나는 곳: **Stage 5 컷 제작·영상 생성은 `storyboard_approved`(컷 콘티 감독 승인)가 true** 일 때부터 (감독 지시 2026-12-04). 바이블 미승인이면 최신 초안을 쓰고 "⚠️ 바이블 미확정" 표시.
-  - **영상 생성 = 우리 팀 자체 엔진 (감독 지시 2026-12-04: "제미나이 말고 너희가 만들자")**. shot-maker-bot이 `shot.json`(컷 설계도)을 쓰고
-    `scripts/anim/render.py`로 24fps 1920×1080 영상을 렌더한다. 캐릭터는 `01_bible/cutouts/`(확정 시트에서 오려낸 그림)만 쓰고 새로 그리지 않는다.
+  - **영상 생성 = Google Flow (감독 결정 2026-12-04: "Flow가 영상, 우리는 프롬프트·편집")**. shot-maker-bot이 `prompt.md`의 `## Gemini 앱 프롬프트`(= Flow용, 영문, `FLOW_STYLE_EN` 화풍)를 쓰고,
+    감독이 🎥 제작 탭에서 복사 → 캐릭터 시트 첨부 → Flow 생성 → [올리기]. 아트검수봇이 올라온 영상을 검수하고, 편집조립봇이 컷 길이에 맞춰 조립한다.
+    자체 엔진(`scripts/anim`)은 Flow 영상이 오기 전 **임시 애니매틱**에만 쓴다.
   - 콘티(Stage 4)는 바이블이 아직 미승인이면 최신 바이블 초안을 참고하고 "바이블 미확정" 표시를 한다.
 - 현재 단계는 `03_progress/progress.json`의 `current_stage`와 관문 플래그(`bible_approved` 등)로 판단한다.
 - 앞 단계의 관문 플래그가 `false`면 다음 단계 에이전트를 **절대 호출하지 않는다**.

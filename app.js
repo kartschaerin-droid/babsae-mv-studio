@@ -823,11 +823,11 @@ $('#copyPrompt').onclick = async () => {
 };
 $('#mkRender').onclick = async () => {
   const n = $('#shotSelect').value, note = $('#shotNote').value.trim();
-  const text = `Shot ${n} 영상 만들어 (자체 엔진 렌더 → 아트검수 → 결재함)` + (note ? `\n추가 지시: ${note}` : '');
+  const text = `Shot ${n} 임시 애니매틱 만들어 (자체 엔진, 결재함 X)` + (note ? `\n추가 지시: ${note}` : '');
   const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
   if (!r.ok) return toast('실패: 오피스를 다시 켜주세요');
   $('#shotNote').value = '';
-  toast('🎬 애니메이터 출동! 💬 지령창에서 진행 상황을 볼 수 있어요');
+  toast('🧩 애니매틱 요청! 💬 지령창에서 진행 상황을 볼 수 있어요');
   renderChat();
 };
 $('#mkUpload').onclick = async () => {
@@ -839,7 +839,7 @@ $('#mkUpload').onclick = async () => {
   if (!r.ok) return toast('실패: ' + await r.text());
   const j = await r.json();
   $('#mkFile').value = '';
-  toast('✅ ' + j.saved + ' 저장 — 감독실 결재함에 올렸어요');
+  toast('✅ ' + j.saved + ' 저장 — 아트검수봇이 바로 확인해요');
   loadShotPrompt();
 };
 renderChat(); renderMake();

@@ -12,3 +12,5 @@
 {"time": "2026-12-04T11:00:29+09:00", "approval_id": "apv-20261204105800-11", "title": "Shot_01 · 새벽 오피스 외경 푸시인 (🔒 캐릭터 확정본 기준)", "shot": 1, "decision": "approved", "note": ""}
 {"time": "2026-12-04T11:17:34+09:00", "approval_id": "apv-20261204110218-12", "title": "Shot_02 · 빈 책상 위 안경·사원증 → 뱁새 착지 (🔒 캐릭터 확정본 기준)", "shot": 2, "decision": "approved", "note": ""}
 {"time": "2026-12-04T11:17:42+09:00", "approval_id": "apv-20261204111529-13", "title": "Shot_01 영상 v2 · 자체 엔진 렌더 (새벽 오피스 외경)", "shot": 1, "decision": "revision", "note": "질감이 별로야"}
+{"time": "2026-12-04T11:24:45+09:00", "approval_id": "apv-20261204112107-14", "title": "Shot_01 영상 v3 · 몽글 화풍 (수정 요청 '질감이 별로야' 반영)", "shot": 1, "decision": "rejected", "note": "별로야 그냥 컷3 가져와 프롬프트"}
+{"time": "2026-12-04T11:40:09+09:00", "approval_id": "apv-20261204112107-14", "title": "Shot_01 영상 v3 · 몽글 화풍 (수정 요청 '질감이 별로야' 반영)", "shot": 1, "decision": "rejected", "note": "별로야"}

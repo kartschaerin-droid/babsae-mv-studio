@@ -32,7 +32,7 @@ Avoid: redesigning the character, different proportions from the sheet, bigger h
 - 연결: Shot_01에서 하드컷으로 이어짐. 다음 컷은 뱁새가 고개를 드는 순간으로 연결.
 
 ## 6. 체크리스트
-- 안경 ☐ / 사원증 ☐ / 순백색 ☐ / 수채·색연필 질감 ☐
+- 안경 ☐ / 사원증 ☐ / 순백색 ☐ / 몽글 화풍 ☐
 - 직전 컷과 조명 방향 일치(오른쪽 위) ☐
 - 측면 270° L, 시선 화면 왼쪽 ☐ / 글자 없음 ☐ / 카메라 고정 ☐
 
@@ -40,6 +40,8 @@ Avoid: redesigning the character, different proportions from the sheet, bigger h
 - 1회차(2026-12-04): 최초 작성. 콘티 Shot_02 기준. 고정 블록은 gemini_prompt_pack 1-A·1-C·1-E·③ EN 원문 그대로.
 
 - 2회차(2026-12-04): 자체 엔진 렌더 video_v4.mp4 (v1~v3은 소품 위치·잘림 수정 과정). 4.27초 102프레임, 카메라 고정, 1.0초 우측 진입 폴짝 착지.
+
+- 3회차(2026-12-04): 몽글 v2 화풍 전환(감독 지시). 배경 팔레트를 style_mongle 표로 교체, 종이 결(texture) 제거. 렌더 video_v6.mp4, 102프레임. 연출 동일. Gemini 앱 프롬프트 화풍 문장을 MONGLE_STYLE_EN으로 교체.
 
 ## Gemini 앱 프롬프트
 Create a 16:9 video, about 4 seconds, no dialogue, no on-screen text.
@@ -58,7 +60,7 @@ The main character is EXACTLY the bird in the attached character sheet ("Baepsae
 SCALE LOCK: Keep the character at the SAME proportions and the SAME relative size as in the attached sheet. Its height (top of head to toes, excluding the tail) is the unit "100": eyes at 28, beak at 31, lanyard starts at 43, badge center at 76, feet at 100; body width 82. Keep the plump fluffy rounded body, the small dot eyes behind big round glasses, the tiny beak and the very short legs. Do not make the head bigger, the body longer, the legs longer, or the glasses smaller. When it moves (walks, flaps, sits, flies), only the pose changes: body shape, glasses, centered badge, dark wings and dark tail stay identical. Match the viewing angle to the closest view in the sheet (front, three-quarter, side, back; the sheet faces screen-left, so mirror it for screen-right) and follow how the glasses, badge, wings and tail look at that angle.
 The bird is about 15 cm tall in the world: slightly taller than a coffee mug.
 
-Style: warm, emotional 2D hand-drawn animation still. Transparent watercolor washes on cream cold-press paper (#F7F2E8) with soft colored-pencil linework; short pencil strokes and tiny soft wisps for the fuzzy, plush, touchable edge of the round bird; white of the paper left for highlights; gentle wet-on-wet blooms; muted pastel palette only (cream #F7F2E8, warm white #F6F5F3, shadow #D1C8CB, wing grey #736D6D, charcoal #3D3D3F, near-black #262827, sky blue #6B9ED3, blush #EFADB1, office sky #C9D6EA, afternoon sun #F3DDB0); soft light from the upper right; visible paper grain; picture-book feel. The attached sheet is a character reference: keep its shapes, colors and soft fuzzy look, but do NOT copy its white background, layout or color swatches.
+Style: soft, squishy, cozy pastel picture-book 2D animation ("mongle-mongle" feel). Flat pastel color fills with no texture, every shape rounded with soft corners, gentle hand-drawn outlines in warm brownish grey (#6B5651) that wobble slightly, almost no shading, a soft dreamy glow over the whole frame, bright airy palette (cream #F4EEEA, lavender floor #E9E3E8, sky #DCEBF6, mint #B8DDB0, pink #F4C9CF, warm light #FFE3A3), tiny white highlights on glass, cute small effect marks (sweat drop, sparkle, little wavy trembling lines) when emotion is needed. No watercolor blotches, no paper grain, no pencil texture, no dark vignette, no harsh shadows, no text.
 
 Avoid: redesigning the character, different proportions from the sheet, bigger head, longer body, long legs, neck, human arms or fingers, clothes, missing glasses, square or thick glasses, tinted lenses, big eyes, missing lanyard, missing ID badge, badge on the side or waist, readable or garbled text on the badge, comma-shaped head tuft, crest or head feathers, knot or bow on the lanyard, crescent moon mark on the tail, short or forked or light-grey tail, white or brown wings, sharp or long beak, yellow or orange beak, brown or yellow body, realistic feather rendering, individual hair strands, smooth hard outline instead of fuzzy edge, missing cheek blush, realistic bird anatomy, 3D render, CGI, glossy specular highlights, photographic bokeh, cel-shading hard edges, uniform vector outlines, pure black outlines, neon or fluorescent colors, copying the sheet layout or color swatches or white background, watermark, logo, extra characters that look like Baepsae.
 

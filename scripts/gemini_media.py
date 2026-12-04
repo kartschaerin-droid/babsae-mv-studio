@@ -111,6 +111,12 @@ MONGLE_STYLE_EN = ("Style: soft, squishy, cozy pastel picture-book 2D animation 
     "marks (sweat drop, sparkle, little wavy trembling lines) when emotion is needed. No watercolor blotches, no paper grain, "
     "no pencil texture, no dark vignette, no harsh shadows, no text.")
 
+FLOW_STYLE_EN = ("Style: a hand-painted 2D animated feature film still. Painterly backgrounds with real depth and gentle depth of "
+    "field, soft natural window light, cool blue-grey indoor shadows against warm peach and cream highlights, slightly "
+    "desaturated realistic colors, a light atmospheric haze, delicate soft shading on the character's fluffy white feathers, "
+    "clean thin linework on the character and props, calm cinematic framing and slow camera movement. Not photorealistic, "
+    "not 3D CGI, no thick black outlines, no neon colors, no text, no logos, no watermark.")
+
 
 def app_prompt(n):
     """Gemini 앱(gemini.google.com)에 그대로 붙여 넣을 영상 프롬프트.
@@ -123,8 +129,9 @@ def app_prompt(n):
     old_style = m_e.group(1).strip() if m_e else None
     if m and m.group(1).strip():
         txt = m.group(1).strip().strip("`").strip()
-        if old_style and old_style in txt:
-            txt = txt.replace(old_style, MONGLE_STYLE_EN)
+        for old in (old_style, MONGLE_STYLE_EN):   # 예전 화풍 문장은 최종 화풍(Flow 질감)으로 교체
+            if old and old in txt:
+                txt = txt.replace(old, FLOW_STYLE_EN)
         return txt, "video-team"
     pack = read("01_bible/gemini_prompt_pack.md") or ""
     def blk(title):
@@ -140,7 +147,7 @@ def app_prompt(n):
             f"Create a 16:9 video, about {sec} seconds, no dialogue, no on-screen text.\n"
             "Use the attached character sheet as the one and only design of the main character.",
             f"Scene: {row.get('action', '')} Mood: {row.get('emotion', '')}.",
-            a, c, MONGLE_STYLE_EN, (negm.group(1).strip() if negm else ""),
+            a, c, FLOW_STYLE_EN, (negm.group(1).strip() if negm else ""),
             "If anything conflicts, the attached character sheet wins. Do not redesign, restyle or simplify the character."])), "auto"
     prompt, neg, dur = build_prompt(n)
     prompt = (prompt.replace(" (keep exactly as in the attached character sheet: same proportions and size)", "")
