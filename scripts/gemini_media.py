@@ -113,6 +113,22 @@ def app_prompt(n):
     m = _re.search(r"##\s*Gemini 앱 프롬프트\s*\n(.*?)(?=\n## |\Z)", spec, _re.S)
     if m and m.group(1).strip():
         return m.group(1).strip().strip("`").strip(), "video-team"
+    pack = read("01_bible/gemini_prompt_pack.md") or ""
+    def blk(title):
+        m = _re.search(r"###\s*" + _re.escape(title) + r"[^\n]*\n+```\n(.*?)```", pack, _re.S)
+        return m.group(1).strip() if m else ""
+    a, c, e = blk("1-A."), blk("1-C."), blk("1-E.")
+    negm = _re.search(r"## ③[^\n]*\n+###\s*EN\s*\n+```\n(.*?)```", pack, _re.S)
+    if a and c and e:
+        row = scenario_row(n) or {}
+        dur = float(row.get("duration_sec") or 6)
+        sec = max(4, min(8, round(dur)))
+        return ("\n\n".join([
+            f"Create a 16:9 video, about {sec} seconds, no dialogue, no on-screen text.\n"
+            "Use the attached character sheet as the one and only design of the main character.",
+            f"Scene: {row.get('action', '')} Mood: {row.get('emotion', '')}.",
+            a, c, e, (negm.group(1).strip() if negm else ""),
+            "If anything conflicts, the attached character sheet wins. Do not redesign, restyle or simplify the character."])), "auto"
     prompt, neg, dur = build_prompt(n)
     prompt = (prompt.replace(" (keep exactly as in the attached character sheet: same proportions and size)", "")
                     .replace("Keep the character identical to the reference sheet. ", ""))

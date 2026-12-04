@@ -1,7 +1,7 @@
 {
   "project": "이곳에 남은 뱁새",
   "current_stage": "STAGE_5_SHOTS",
-  "bible_approved": false,
+  "bible_approved": true,
   "audio_analysis_done": true,
   "scenario_approved": true,
   "storyboard_approved": true,
@@ -10,7 +10,7 @@
     {
       "id": 1,
       "status": "IN_PROGRESS",
-      "qc_status": "REJECT",
+      "qc_status": "PASS",
       "revision_count": 0,
       "approved_at": null
     },

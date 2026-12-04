@@ -122,9 +122,10 @@
           <textarea id="appPrompt" rows="9" readonly></textarea>
           <div class="actions">
             <button class="btn ok" id="copyPrompt">📋 프롬프트 복사</button>
+            <a class="btn view" href="01_bible/character_master.png" download="뱁새_캐릭터시트.png">📎 캐릭터 시트 받기</a>
             <a class="btn view" id="openGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">🌐 Gemini 열기</a>
           </div>
-          <p class="hint">① 복사 → ② Gemini 에 붙여넣고 보내기 → ③ 완성되면 다운로드 → ④ 아래에 올리기.
+          <p class="hint">① 복사 → ② Gemini 에 <b>캐릭터 시트를 꼭 첨부</b>하고 붙여넣어 보내기 → ③ 완성되면 다운로드 → ④ 아래에 올리기.
             또는 💬 지령에 "Shot 3 영상 만들어" 라고 보내면 비디오팀이 직접 Gemini 에 입력해요.</p>
         </div>
         <div class="panel" id="makeUpload">
@@ -170,6 +171,6 @@
       <button class="btn ok" type="submit">보내기</button>
     </form>
   </div>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

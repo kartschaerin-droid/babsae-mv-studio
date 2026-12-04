@@ -11,7 +11,7 @@
     "energy_daily_budget_tokens": 300000,
     "energy_warning_percent": 85
   },
-  "updated_at": "2026-12-04T10:55:13+09:00",
+  "updated_at": "2026-12-04T10:56:55+09:00",
   "teams": [
     {
       "id": "art-audio",
@@ -56,8 +56,8 @@
       "name": "바이블봇",
       "team": "art-audio",
       "role": "캐릭터 시트·화풍 바이블",
-      "status": "done",
-      "current_task": "character_bible.md v4 작성 완료 (캐릭터시트 기준)",
+      "status": "idle",
+      "current_task": "바이블 v4 확정 ✓ — 컷 제작 지원 대기",
       "usage": {
         "date": "2026-12-04",
         "tokens_today": 83012,
@@ -108,11 +108,11 @@
       "name": "컷제작봇",
       "team": "production",
       "role": "1컷 정밀 프롬프트 제작",
-      "status": "done",
-      "current_task": "Shot_01 프롬프트 완성",
+      "status": "working",
+      "current_task": "🔒 캐릭터 고정 규칙으로 Shot_01 프롬프트 다시 쓰는 중",
       "usage": {
         "date": "2026-12-04",
-        "tokens_today": 0,
+        "tokens_today": 50877,
         "source": "transcripts"
       }
     },
@@ -134,11 +134,11 @@
       "name": "아트검수봇",
       "team": "qc",
       "role": "화풍·캐릭터 검수",
-      "status": "idle",
-      "current_task": "재작업 대기",
+      "status": "done",
+      "current_task": "Shot_01 아트 검수 PASS (2회차)",
       "usage": {
         "date": "2026-12-04",
-        "tokens_today": 284275,
+        "tokens_today": 335816,
         "source": "transcripts"
       }
     },
@@ -594,6 +594,42 @@
       "employee": "qc-art-bot",
       "type": "note",
       "text": "Shot_01 REJECT — 푸시인이 4초 기준이라 사용 구간 1.23초 내 미완료 외 2건"
+    },
+    {
+      "time": "2026-12-04T10:55:35+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_01 2회차 검수 중"
+    },
+    {
+      "time": "2026-12-04T10:55:56+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_01 프롬프트 v2 완성"
+    },
+    {
+      "time": "2026-12-04T10:55:56+09:00",
+      "employee": "qc-art-bot",
+      "type": "done",
+      "text": "Shot_01 아트 검수 PASS (2회차)"
+    },
+    {
+      "time": "2026-12-04T10:55:59+09:00",
+      "employee": "shot-maker-bot",
+      "type": "note",
+      "text": "결재함 등록: Shot_01 · 새벽 오피스 외경, 켜진 창 하나로 푸시인 (⚠️ 바이블 미확정)"
+    },
+    {
+      "time": "2026-12-04T10:56:14+09:00",
+      "employee": "bible-bot",
+      "type": "decision",
+      "text": "감독 승인: Stage 1 · 캐릭터 바이블 v4 (감독 캐릭터시트 기준 재작성) — 감독 채팅 지시: \"그냥 캐릭터 바이블 이거로 픽스할게\" — 00_inputs/캐릭터시트.webp 를 최종 캐릭터로 고정"
+    },
+    {
+      "time": "2026-12-04T10:56:55+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "🔒 캐릭터 고정 규칙으로 Shot_01 프롬프트 다시 쓰는 중"
     }
   ],
   "approvals": [
@@ -760,9 +796,11 @@
         "01_bible/character_bible.md",
         "01_bible/gemini_prompt_pack.md"
       ],
-      "status": "pending",
+      "status": "approved",
       "created_at": "2026-12-04T10:45:35+09:00",
-      "gate": "bible_approved"
+      "gate": "bible_approved",
+      "decided_at": "2026-12-04T10:56:14+09:00",
+      "director_note": "감독 채팅 지시: \"그냥 캐릭터 바이블 이거로 픽스할게\" — 00_inputs/캐릭터시트.webp 를 최종 캐릭터로 고정"
     },
     {
       "id": "apv-20261204104535-9",
@@ -802,12 +840,29 @@
       "created_at": "2026-12-04T10:52:09+09:00",
       "gate": "storyboard_approved",
       "decided_at": "2026-12-04T10:53:30+09:00"
+    },
+    {
+      "id": "apv-20261204105559-11",
+      "title": "Shot_01 · 새벽 오피스 외경, 켜진 창 하나로 푸시인 (⚠️ 바이블 미확정)",
+      "employee": "shot-maker-bot",
+      "stage": "STAGE_5_SHOTS",
+      "shot": 1,
+      "channel": "web",
+      "qc": "PASS",
+      "preview": "00:00.00–00:01.23(1.23초). 새벽 유리벽 오피스 정면 대칭, 3층 오른쪽 둘째 창만 점등. 첫 1.2초 안에 약 5% 푸시인 후 정지. 수채화+색연필, 새·사람 없음. Gemini 앱 프롬프트 포함(4초 생성 → 앞 1.23초 트림).",
+      "image": "",
+      "file": "04_shots/Shot_01/",
+      "files": [
+        "04_shots/Shot_01/"
+      ],
+      "status": "pending",
+      "created_at": "2026-12-04T10:55:59+09:00"
     }
   ],
   "usage_summary": {
-    "updated_at": "2026-12-04T10:52:14+09:00",
+    "updated_at": "2026-12-04T10:56:53+09:00",
     "total_tokens_today": null,
     "source": "transcripts",
-    "files_scanned": 22
+    "files_scanned": 27
   }
 }
