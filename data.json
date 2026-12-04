@@ -11,7 +11,7 @@
     "energy_daily_budget_tokens": 300000,
     "energy_warning_percent": 85
   },
-  "updated_at": "2026-12-04T10:56:55+09:00",
+  "updated_at": "2026-12-04T10:58:00+09:00",
   "teams": [
     {
       "id": "art-audio",
@@ -108,8 +108,8 @@
       "name": "컷제작봇",
       "team": "production",
       "role": "1컷 정밀 프롬프트 제작",
-      "status": "working",
-      "current_task": "🔒 캐릭터 고정 규칙으로 Shot_01 프롬프트 다시 쓰는 중",
+      "status": "done",
+      "current_task": "Shot_01 프롬프트 확정본 규칙으로 재작성",
       "usage": {
         "date": "2026-12-04",
         "tokens_today": 50877,
@@ -135,7 +135,7 @@
       "team": "qc",
       "role": "화풍·캐릭터 검수",
       "status": "done",
-      "current_task": "Shot_01 아트 검수 PASS (2회차)",
+      "current_task": "Shot_01 아트 검수 PASS",
       "usage": {
         "date": "2026-12-04",
         "tokens_today": 335816,
@@ -630,6 +630,36 @@
       "employee": "shot-maker-bot",
       "type": "start",
       "text": "🔒 캐릭터 고정 규칙으로 Shot_01 프롬프트 다시 쓰는 중"
+    },
+    {
+      "time": "2026-12-04T10:57:10+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_01 프롬프트 확정본 기준 재작성"
+    },
+    {
+      "time": "2026-12-04T10:57:10+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_01 프롬프트 확정본 규칙으로 재작성"
+    },
+    {
+      "time": "2026-12-04T10:57:28+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_01 아트 검수 중"
+    },
+    {
+      "time": "2026-12-04T10:57:40+09:00",
+      "employee": "qc-art-bot",
+      "type": "done",
+      "text": "Shot_01 아트 검수 PASS"
+    },
+    {
+      "time": "2026-12-04T10:58:00+09:00",
+      "employee": "shot-maker-bot",
+      "type": "note",
+      "text": "결재함 등록: Shot_01 · 새벽 오피스 외경 푸시인 (🔒 캐릭터 확정본 기준)"
     }
   ],
   "approvals": [
@@ -842,21 +872,22 @@
       "decided_at": "2026-12-04T10:53:30+09:00"
     },
     {
-      "id": "apv-20261204105559-11",
-      "title": "Shot_01 · 새벽 오피스 외경, 켜진 창 하나로 푸시인 (⚠️ 바이블 미확정)",
+      "id": "apv-20261204105800-11",
+      "title": "Shot_01 · 새벽 오피스 외경 푸시인 (🔒 캐릭터 확정본 기준)",
       "employee": "shot-maker-bot",
       "stage": "STAGE_5_SHOTS",
       "shot": 1,
       "channel": "web",
       "qc": "PASS",
-      "preview": "00:00.00–00:01.23(1.23초). 새벽 유리벽 오피스 정면 대칭, 3층 오른쪽 둘째 창만 점등. 첫 1.2초 안에 약 5% 푸시인 후 정지. 수채화+색연필, 새·사람 없음. Gemini 앱 프롬프트 포함(4초 생성 → 앞 1.23초 트림).",
+      "preview": "Gemini 앱 프롬프트 완성 — 캐릭터 고정 블록 원문 그대로, QC PASS. 🎥 제작 탭에서 복사 → 캐릭터 시트 첨부 → Gemini. (뱁새 미등장 외경 컷)",
       "image": "",
-      "file": "04_shots/Shot_01/",
+      "file": "04_shots/Shot_01/prompt.md",
       "files": [
-        "04_shots/Shot_01/"
+        "04_shots/Shot_01/prompt.md",
+        "04_shots/Shot_01/qc_report.md"
       ],
       "status": "pending",
-      "created_at": "2026-12-04T10:55:59+09:00"
+      "created_at": "2026-12-04T10:58:00+09:00"
     }
   ],
   "usage_summary": {
