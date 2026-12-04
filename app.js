@@ -801,8 +801,8 @@ async function loadShotPrompt(force) {
   $('#makeLock').hidden = !j.locked;
   ['#makePrompt', '#makeUpload'].forEach(id => $(id).hidden = !!j.locked);
   if (j.locked) return;
-  if (force || lastPromptShot !== n || !$('#appPrompt').value) { $('#appPrompt').value = j.prompt; lastPromptShot = n; }
-  $('#promptSrc').textContent = j.source === 'video-team' ? '· 비디오팀 작성' : '· 콘티 기반 자동 작성';
+  lastPromptShot = n;
+  $('#promptSrc').textContent = (j.files || []).some(f => f.endsWith('shot.json')) ? '· 컷 설계도 있음' : '· 설계도 아직 없음';
   $('#shotFiles').innerHTML = (j.files || []).filter(f => /\.(mp4|mov|webm|png|jpe?g)$/i.test(f)).map(f =>
     `<li><a href="#" data-f="${esc(f)}">${esc(f.split('/').pop())}</a></li>`).join('') || '<li class="empty">아직 올린 영상이 없어요.</li>';
   $('#shotFiles').querySelectorAll('a[data-f]').forEach(a => a.onclick = e => { e.preventDefault(); showViewer('🎥 ' + a.textContent, [a.dataset.f], approvalForPath(a.dataset.f)); });
@@ -815,9 +815,14 @@ function showShotInfo() {
     <div>🎬 ${esc(r.action)}</div><div>💗 ${esc(r.emotion)}</div>` : '';
 }
 $('#shotSelect').onchange = () => { showShotInfo(); loadShotPrompt(true); };
-$('#copyPrompt').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#appPrompt').value); } catch { $('#appPrompt').select(); document.execCommand('copy'); }
-  toast('📋 복사했어요! Gemini 에 붙여넣으세요');
+$('#mkRender').onclick = async () => {
+  const n = $('#shotSelect').value, note = $('#shotNote').value.trim();
+  const text = `Shot ${n} 영상 만들어 (자체 엔진 렌더 → 아트검수 → 결재함)` + (note ? `\n추가 지시: ${note}` : '');
+  const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+  if (!r.ok) return toast('실패: 오피스를 다시 켜주세요');
+  $('#shotNote').value = '';
+  toast('🎬 애니메이터 출동! 💬 지령창에서 진행 상황을 볼 수 있어요');
+  renderChat();
 };
 $('#mkUpload').onclick = async () => {
   const f = $('#mkFile').files[0];

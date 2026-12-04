@@ -5,19 +5,19 @@
   "audio_analysis_done": true,
   "scenario_approved": true,
   "storyboard_approved": true,
-  "current_locked_shot": 1,
+  "current_locked_shot": 2,
   "shots": [
     {
       "id": 1,
-      "status": "IN_PROGRESS",
+      "status": "APPROVED",
       "qc_status": "PASS",
       "revision_count": 0,
-      "approved_at": null
+      "approved_at": "2026-12-04T11:00:29+09:00"
     },
     {
       "id": 2,
-      "status": "PENDING",
-      "qc_status": "NONE",
+      "status": "IN_PROGRESS",
+      "qc_status": "PASS",
       "revision_count": 0,
       "approved_at": null
     },

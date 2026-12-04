@@ -1,0 +1,205 @@
+{
+ "shot": 1,
+ "note": "Shot_01 새벽 오피스 외경 — 5층×6열, 3층 오른쪽 둘째 창만 켜짐, 1.2초 푸시인 약 5%. 뱁새 미등장.",
+ "background": {
+  "seed": 11,
+  "ops": [
+   {
+    "type": "gradient",
+    "y0": 0.0,
+    "y1": 1.0,
+    "top": "#B9C8E2",
+    "bottom": "#F3E6D6",
+    "opacity": 0.85
+   },
+   {
+    "type": "ellipse",
+    "x0": 0.62,
+    "y0": 0.48,
+    "x1": 1.05,
+    "y1": 0.78,
+    "color": "#F3DDB0",
+    "opacity": 0.35,
+    "wobble": 18,
+    "bloom": 14,
+    "edge": 0.05
+   },
+   {
+    "type": "rect",
+    "x0": 0.0,
+    "y0": 0.88,
+    "x1": 1.0,
+    "y1": 1.0,
+    "color": "#D9D2DE",
+    "opacity": 0.6,
+    "wobble": 4
+   },
+   {
+    "type": "rect",
+    "x0": 0.24,
+    "y0": 0.26,
+    "x1": 0.76,
+    "y1": 0.88,
+    "color": "#BDB5BD",
+    "opacity": 0.85,
+    "wobble": 5,
+    "edge": 0.5
+   },
+   {
+    "type": "rect",
+    "x0": 0.235,
+    "y0": 0.245,
+    "x1": 0.765,
+    "y1": 0.27,
+    "color": "#8C8590",
+    "opacity": 0.8,
+    "wobble": 2
+   },
+   {
+    "type": "grid",
+    "x0": 0.27,
+    "y0": 0.3,
+    "cols": 6,
+    "rows": 5,
+    "cw": 0.06,
+    "ch": 0.075,
+    "gx": 0.0175,
+    "gy": 0.034,
+    "color": "#8C8590",
+    "opacity": 0.75,
+    "wobble": 1.5,
+    "edge": 0.6,
+    "special": [
+     [
+      2,
+      4,
+      "#F3DDB0"
+     ]
+    ]
+   },
+   {
+    "type": "rect",
+    "x0": 0.615,
+    "y0": 0.83,
+    "x1": 0.665,
+    "y1": 0.88,
+    "color": "#F0DDB8",
+    "opacity": 0.35,
+    "wobble": 1.5,
+    "blend": "normal"
+   },
+   {
+    "type": "pencil",
+    "pts": [
+     [
+      0.24,
+      0.26
+     ],
+     [
+      0.76,
+      0.26
+     ],
+     [
+      0.76,
+      0.88
+     ],
+     [
+      0.24,
+      0.88
+     ],
+     [
+      0.24,
+      0.26
+     ]
+    ],
+    "color": "#5A5560",
+    "width": 2,
+    "opacity": 0.45
+   },
+   {
+    "type": "pencil",
+    "pts": [
+     [
+      0.0,
+      0.88
+     ],
+     [
+      1.0,
+      0.875
+     ]
+    ],
+    "color": "#8C8590",
+    "width": 2,
+    "opacity": 0.4
+   },
+   {
+    "type": "rect",
+    "x0": 0.835,
+    "y0": 0.64,
+    "x1": 0.845,
+    "y1": 0.89,
+    "color": "#6E6670",
+    "opacity": 0.75,
+    "wobble": 2
+   },
+   {
+    "type": "ellipse",
+    "x0": 0.77,
+    "y0": 0.47,
+    "x1": 0.91,
+    "y1": 0.7,
+    "color": "#7E8A86",
+    "opacity": 0.7,
+    "wobble": 14,
+    "bloom": 2
+   },
+   {
+    "type": "ellipse",
+    "x0": 0.79,
+    "y0": 0.52,
+    "x1": 0.88,
+    "y1": 0.66,
+    "color": "#6F7A78",
+    "opacity": 0.4,
+    "wobble": 10
+   },
+   {
+    "type": "paper_grain",
+    "strength": 0.07
+   }
+  ]
+ },
+ "camera": [
+  {
+   "t": 0.0,
+   "zoom": 1.0,
+   "cx": 0.5,
+   "cy": 0.5
+  },
+  {
+   "t": 1.2,
+   "zoom": 1.05,
+   "cx": 0.53,
+   "cy": 0.49,
+   "ease": "out"
+  }
+ ],
+ "fx": [
+  {
+   "type": "glow",
+   "rect": [
+    0.5825,
+    0.518,
+    0.6425,
+    0.593
+   ],
+   "color": "#F3DDB0",
+   "flicker": 0.03,
+   "rate": 0.8,
+   "strength": 0.4,
+   "spread": 1.2
+  }
+ ],
+ "actors": [],
+ "vignette": 0.2
+}

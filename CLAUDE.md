@@ -24,15 +24,15 @@
 | **Stage 2** 음원 정밀 분석 | `audio-bot` | `scripts/analyze_audio.py` 실행 → `02_preprod/audio_analysis.json`, `audio_cue_sheet.md`, `waveform_map.png` | — | 감독 확인 → `audio_analysis_done: true` |
 | **Stage 3** 분·초 정밀 시나리오 | `scenario-bot` | `02_preprod/scenario_timecode.csv` | `qc-sync-bot` 더블체크 | 감독 승인 → `scenario_approved: true` |
 | **Stage 4** 스토리보드 콘티 | `conti-bot` | `02_preprod/storyboard_25shots.md` | `qc-art-bot` 더블체크 | 감독 승인 → `storyboard_approved: true` |
-| **Stage 5** 정밀 컷 제작 (1컷씩 반복) | `shot-maker-bot` | `04_shots/Shot_XX/prompt.md` | `qc-art-bot` 자동 선검수 | 감독 승인 → 해당 컷 `APPROVED` |
+| **Stage 5** 정밀 컷 제작 (1컷씩 반복) | `shot-maker-bot`(애니메이터) | `04_shots/Shot_XX/shot.json` → `video_vN.mp4` (자체 엔진) | `qc-art-bot` 자동 선검수 | 감독 승인 → 해당 컷 `APPROVED` |
 | **Stage 6** 최종 편집·조립 | `editor-bot` | `05_postprod/build_animatic.sh`, `timeline.xml` | `qc-sync-bot` 최종 싱크·규격 더블체크 | 감독 최종 승인 |
 
 - **두 갈래로 동시에 진행한다 (감독 지시, 2026-12-04):**
   - 아트 갈래: Stage 1 바이블
   - 타이밍 갈래: Stage 2 음원 → Stage 3 시나리오 → Stage 4 콘티 (바이블 승인을 기다리지 않는다)
   - 두 갈래가 만나는 곳: **Stage 5 컷 제작·영상 생성은 `storyboard_approved`(컷 콘티 감독 승인)가 true** 일 때부터 (감독 지시 2026-12-04). 바이블 미승인이면 최신 초안을 쓰고 "⚠️ 바이블 미확정" 표시.
-  - **영상 생성 = Gemini 앱(gemini.google.com, 유료 API 사용 안 함 — 감독 지시)**. shot-maker-bot이 `prompt.md`의 `## Gemini 앱 프롬프트`를 쓰고,
-    메인 Claude가 브라우저 패널에서 Gemini 앱에 입력해 영상을 만든다. 완성 영상은 감독이 다운로드해 🎥 제작 탭 [올리기]로 해당 컷 폴더·결재함에 넣는다.
+  - **영상 생성 = 우리 팀 자체 엔진 (감독 지시 2026-12-04: "제미나이 말고 너희가 만들자")**. shot-maker-bot이 `shot.json`(컷 설계도)을 쓰고
+    `scripts/anim/render.py`로 24fps 1920×1080 영상을 렌더한다. 캐릭터는 `01_bible/cutouts/`(확정 시트에서 오려낸 그림)만 쓰고 새로 그리지 않는다.
   - 콘티(Stage 4)는 바이블이 아직 미승인이면 최신 바이블 초안을 참고하고 "바이블 미확정" 표시를 한다.
 - 현재 단계는 `03_progress/progress.json`의 `current_stage`와 관문 플래그(`bible_approved` 등)로 판단한다.
 - 앞 단계의 관문 플래그가 `false`면 다음 단계 에이전트를 **절대 호출하지 않는다**.

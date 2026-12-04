@@ -118,18 +118,16 @@
           <div class="shot-info" id="shotInfo"></div>
         </div>
         <div class="panel" id="makePrompt">
-          <h3>✍️ 비디오팀 프롬프트 <small id="promptSrc"></small></h3>
-          <textarea id="appPrompt" rows="9" readonly></textarea>
+          <h3>🎬 우리 팀이 직접 만들기 <small id="promptSrc"></small></h3>
+          <p class="hint">애니메이터(컷제작봇)가 콘티를 컷 설계도로 옮기고, 자체 엔진으로 24fps 영상을 렌더해요.
+            캐릭터는 감독님 확정 시트에서 오려낸 그림만 써서 절대 바뀌지 않아요. 아트검수 PASS 후 감독실에 올라와요.</p>
           <div class="actions">
-            <button class="btn ok" id="copyPrompt">📋 프롬프트 복사</button>
-            <a class="btn view" href="01_bible/character_master.png" download="뱁새_캐릭터시트.png">📎 캐릭터 시트 받기</a>
-            <a class="btn view" id="openGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">🌐 Gemini 열기</a>
+            <button class="btn ok" id="mkRender">🎬 이 컷 영상 만들기</button>
           </div>
-          <p class="hint">① 복사 → ② Gemini 에 <b>캐릭터 시트를 꼭 첨부</b>하고 붙여넣어 보내기 → ③ 완성되면 다운로드 → ④ 아래에 올리기.
-            또는 💬 지령에 "Shot 3 영상 만들어" 라고 보내면 비디오팀이 직접 Gemini 에 입력해요.</p>
+          <textarea id="shotNote" rows="3" placeholder="(선택) 추가 연출 지시 — 예) 카메라를 더 천천히, 창빛을 더 따뜻하게"></textarea>
         </div>
         <div class="panel" id="makeUpload">
-          <h3>⬆️ 만든 영상 올리기</h3>
+          <h3>📼 이 컷 영상 · 외부 파일 올리기</h3>
           <input type="file" id="mkFile" accept="video/*,image/*">
           <div class="actions"><button class="btn ok" id="mkUpload">이 컷에 올리고 결재 요청</button></div>
           <ul class="jobs" id="shotFiles"></ul>
@@ -171,6 +169,6 @@
       <button class="btn ok" type="submit">보내기</button>
     </form>
   </div>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

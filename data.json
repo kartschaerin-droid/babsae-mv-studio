@@ -11,7 +11,7 @@
     "energy_daily_budget_tokens": 300000,
     "energy_warning_percent": 85
   },
-  "updated_at": "2026-12-04T10:58:00+09:00",
+  "updated_at": "2026-12-04T11:15:29+09:00",
   "teams": [
     {
       "id": "art-audio",
@@ -107,12 +107,12 @@
       "id": "shot-maker-bot",
       "name": "컷제작봇",
       "team": "production",
-      "role": "1컷 정밀 프롬프트 제작",
+      "role": "애니메이터 · 자체 엔진 영상 렌더",
       "status": "done",
-      "current_task": "Shot_01 프롬프트 확정본 규칙으로 재작성",
+      "current_task": "Shot_01 영상 v2 렌더 · QC PASS",
       "usage": {
         "date": "2026-12-04",
-        "tokens_today": 50877,
+        "tokens_today": 117928,
         "source": "transcripts"
       }
     },
@@ -135,10 +135,10 @@
       "team": "qc",
       "role": "화풍·캐릭터 검수",
       "status": "done",
-      "current_task": "Shot_01 아트 검수 PASS",
+      "current_task": "Shot_01 v2 영상 검수 PASS",
       "usage": {
         "date": "2026-12-04",
-        "tokens_today": 335816,
+        "tokens_today": 395911,
         "source": "transcripts"
       }
     },
@@ -660,6 +660,102 @@
       "employee": "shot-maker-bot",
       "type": "note",
       "text": "결재함 등록: Shot_01 · 새벽 오피스 외경 푸시인 (🔒 캐릭터 확정본 기준)"
+    },
+    {
+      "time": "2026-12-04T11:00:29+09:00",
+      "employee": "shot-maker-bot",
+      "type": "decision",
+      "text": "감독 승인: Shot_01 · 새벽 오피스 외경 푸시인 (🔒 캐릭터 확정본 기준)"
+    },
+    {
+      "time": "2026-12-04T11:00:40+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_02 프롬프트 작성 중 ✍️"
+    },
+    {
+      "time": "2026-12-04T11:00:50+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_02 프롬프트 제작 중"
+    },
+    {
+      "time": "2026-12-04T11:01:30+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_02 프롬프트 완성"
+    },
+    {
+      "time": "2026-12-04T11:01:35+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_02 프롬프트 완성"
+    },
+    {
+      "time": "2026-12-04T11:01:36+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_02 선검수 중 🔍"
+    },
+    {
+      "time": "2026-12-04T11:01:41+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_02 아트 검수 중"
+    },
+    {
+      "time": "2026-12-04T11:02:16+09:00",
+      "employee": "qc-art-bot",
+      "type": "done",
+      "text": "Shot_02 QC PASS"
+    },
+    {
+      "time": "2026-12-04T11:02:18+09:00",
+      "employee": "shot-maker-bot",
+      "type": "note",
+      "text": "결재함 등록: Shot_02 · 빈 책상 위 안경·사원증 → 뱁새 착지 (🔒 캐릭터 확정본 기준)"
+    },
+    {
+      "time": "2026-12-04T11:13:53+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_01 v1 영상 검수 중"
+    },
+    {
+      "time": "2026-12-04T11:14:20+09:00",
+      "employee": "qc-art-bot",
+      "type": "note",
+      "text": "Shot_01 v1 영상 REJECT — 영상 28프레임(목표 30±1)"
+    },
+    {
+      "time": "2026-12-04T11:15:11+09:00",
+      "employee": "qc-art-bot",
+      "type": "start",
+      "text": "Shot_01 v2 영상 검수 중"
+    },
+    {
+      "time": "2026-12-04T11:15:19+09:00",
+      "employee": "qc-art-bot",
+      "type": "done",
+      "text": "Shot_01 v2 영상 검수 PASS"
+    },
+    {
+      "time": "2026-12-04T11:15:22+09:00",
+      "employee": "shot-maker-bot",
+      "type": "start",
+      "text": "Shot_02 영상 렌더 중 🎬"
+    },
+    {
+      "time": "2026-12-04T11:15:29+09:00",
+      "employee": "shot-maker-bot",
+      "type": "note",
+      "text": "결재함 등록: Shot_01 영상 v2 · 자체 엔진 렌더 (새벽 오피스 외경)"
+    },
+    {
+      "time": "2026-12-04T11:15:29+09:00",
+      "employee": "shot-maker-bot",
+      "type": "done",
+      "text": "Shot_01 영상 v2 렌더 · QC PASS"
     }
   ],
   "approvals": [
@@ -886,14 +982,51 @@
         "04_shots/Shot_01/prompt.md",
         "04_shots/Shot_01/qc_report.md"
       ],
+      "status": "approved",
+      "created_at": "2026-12-04T10:58:00+09:00",
+      "decided_at": "2026-12-04T11:00:29+09:00"
+    },
+    {
+      "id": "apv-20261204110218-12",
+      "title": "Shot_02 · 빈 책상 위 안경·사원증 → 뱁새 착지 (🔒 캐릭터 확정본 기준)",
+      "employee": "shot-maker-bot",
+      "stage": "STAGE_5_SHOTS",
+      "shot": 2,
+      "channel": "web",
+      "qc": "PASS",
+      "preview": "00:01.23–00:05.50 (4.27초). 고정 카메라, 1.5초경 뱁새가 오른쪽에서 폴짝 착지해 키보드에 날개를 얹고 모니터 쪽을 봄. 새벽빛 조명 Shot_01과 연결. ⚠️ 콘티 CU→MS는 카메라 이동 없이 한 프레임 배치로 처리(가정).",
+      "image": "",
+      "file": "04_shots/Shot_02/",
+      "files": [
+        "04_shots/Shot_02/"
+      ],
       "status": "pending",
-      "created_at": "2026-12-04T10:58:00+09:00"
+      "created_at": "2026-12-04T11:02:18+09:00"
+    },
+    {
+      "id": "apv-20261204111529-13",
+      "title": "Shot_01 영상 v2 · 자체 엔진 렌더 (새벽 오피스 외경)",
+      "employee": "shot-maker-bot",
+      "stage": "STAGE_5_SHOTS",
+      "shot": 1,
+      "channel": "web",
+      "qc": "PASS",
+      "preview": "Gemini 없이 우리 엔진으로 렌더한 첫 컷. 1.23초·30프레임·1920×1080, 음원 구간 포함. 수채화 배경 + 1.2초 푸시인 + 3층 창빛 깜박임. 아트검수 PASS(v1은 프레임 부족으로 반려→수정).",
+      "image": "04_shots/Shot_01/stills_v2/still_029.jpg",
+      "file": "04_shots/Shot_01/video_v2.mp4",
+      "files": [
+        "04_shots/Shot_01/video_v2.mp4",
+        "04_shots/Shot_01/shot.json",
+        "04_shots/Shot_01/qc_report.md"
+      ],
+      "status": "pending",
+      "created_at": "2026-12-04T11:15:29+09:00"
     }
   ],
   "usage_summary": {
-    "updated_at": "2026-12-04T10:56:53+09:00",
+    "updated_at": "2026-12-04T11:13:36+09:00",
     "total_tokens_today": null,
     "source": "transcripts",
-    "files_scanned": 27
+    "files_scanned": 32
   }
 }
