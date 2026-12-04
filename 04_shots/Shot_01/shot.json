@@ -1,171 +1,147 @@
 {
  "shot": 1,
- "note": "Shot_01 새벽 오피스 외경 — 5층×6열, 3층 오른쪽 둘째 창만 켜짐, 1.2초 푸시인 약 5%. 뱁새 미등장.",
+ "note": "Shot_01 새벽 오피스 외경 (몽글 화풍) — 5층×6열, 3층 오른쪽 둘째 창만 켜짐, 1.2초 푸시인 약 5%. 뱁새 미등장.",
  "background": {
   "seed": 11,
   "ops": [
    {
-    "type": "gradient",
-    "y0": 0.0,
-    "y1": 1.0,
-    "top": "#B9C8E2",
-    "bottom": "#F3E6D6",
-    "opacity": 0.85
+    "type": "soft_gradient",
+    "y0": 0,
+    "y1": 1,
+    "top": "#C9DDF2",
+    "bottom": "#FCEBDD"
    },
    {
-    "type": "ellipse",
-    "x0": 0.62,
-    "y0": 0.48,
-    "x1": 1.05,
-    "y1": 0.78,
-    "color": "#F3DDB0",
-    "opacity": 0.35,
-    "wobble": 18,
-    "bloom": 14,
-    "edge": 0.05
+    "type": "blob",
+    "x0": 0.66,
+    "y0": 0.52,
+    "x1": 1.1,
+    "y1": 0.82,
+    "fill": "#FFE9C7",
+    "opacity": 0.55,
+    "soft": 40,
+    "outline": false
    },
    {
-    "type": "rect",
-    "x0": 0.0,
-    "y0": 0.88,
-    "x1": 1.0,
-    "y1": 1.0,
-    "color": "#D9D2DE",
-    "opacity": 0.6,
-    "wobble": 4
+    "type": "blob",
+    "x0": 0.06,
+    "y0": 0.09,
+    "x1": 0.26,
+    "y1": 0.17,
+    "fill": "#FFFFFF",
+    "opacity": 0.9
    },
    {
-    "type": "rect",
+    "type": "box",
+    "x0": -0.02,
+    "y0": 0.87,
+    "x1": 1.02,
+    "y1": 1.05,
+    "fill": "#EAE3EE",
+    "radius": 0.0,
+    "width": 4
+   },
+   {
+    "type": "box",
     "x0": 0.24,
-    "y0": 0.26,
+    "y0": 0.27,
     "x1": 0.76,
-    "y1": 0.88,
-    "color": "#BDB5BD",
-    "opacity": 0.85,
-    "wobble": 5,
-    "edge": 0.5
+    "y1": 0.885,
+    "fill": "#EEE8F2",
+    "radius": 0.02,
+    "width": 5
    },
    {
-    "type": "rect",
-    "x0": 0.235,
+    "type": "box",
+    "x0": 0.23,
     "y0": 0.245,
-    "x1": 0.765,
-    "y1": 0.27,
-    "color": "#8C8590",
-    "opacity": 0.8,
-    "wobble": 2
+    "x1": 0.77,
+    "y1": 0.285,
+    "fill": "#D9CFE0",
+    "radius": 0.012,
+    "width": 5
    },
    {
-    "type": "grid",
+    "type": "boxes",
     "x0": 0.27,
-    "y0": 0.3,
+    "y0": 0.31,
     "cols": 6,
     "rows": 5,
     "cw": 0.06,
-    "ch": 0.075,
+    "ch": 0.07,
     "gx": 0.0175,
-    "gy": 0.034,
-    "color": "#8C8590",
-    "opacity": 0.75,
-    "wobble": 1.5,
-    "edge": 0.6,
+    "gy": 0.035,
+    "fill": "#B9C6DD",
     "special": [
      [
       2,
       4,
-      "#F3DDB0"
+      "#FFE3A3"
      ]
-    ]
+    ],
+    "radius": 0.012,
+    "width": 4
    },
    {
-    "type": "rect",
+    "type": "box",
     "x0": 0.615,
-    "y0": 0.83,
+    "y0": 0.825,
     "x1": 0.665,
-    "y1": 0.88,
-    "color": "#F0DDB8",
-    "opacity": 0.35,
-    "wobble": 1.5,
-    "blend": "normal"
+    "y1": 0.885,
+    "fill": "#F6EBD6",
+    "radius": 0.008,
+    "width": 4
    },
    {
-    "type": "pencil",
-    "pts": [
-     [
-      0.24,
-      0.26
-     ],
-     [
-      0.76,
-      0.26
-     ],
-     [
-      0.76,
-      0.88
-     ],
-     [
-      0.24,
-      0.88
-     ],
-     [
-      0.24,
-      0.26
-     ]
-    ],
-    "color": "#5A5560",
-    "width": 2,
-    "opacity": 0.45
+    "type": "box",
+    "x0": 0.836,
+    "y0": 0.66,
+    "x1": 0.85,
+    "y1": 0.885,
+    "fill": "#D8B99B",
+    "radius": 0.004,
+    "width": 4
    },
    {
-    "type": "pencil",
-    "pts": [
-     [
-      0.0,
-      0.88
-     ],
-     [
-      1.0,
-      0.875
-     ]
-    ],
-    "color": "#8C8590",
-    "width": 2,
-    "opacity": 0.4
-   },
-   {
-    "type": "rect",
-    "x0": 0.835,
-    "y0": 0.64,
-    "x1": 0.845,
-    "y1": 0.89,
-    "color": "#6E6670",
-    "opacity": 0.75,
-    "wobble": 2
-   },
-   {
-    "type": "ellipse",
+    "type": "blob",
     "x0": 0.77,
-    "y0": 0.47,
-    "x1": 0.91,
+    "y0": 0.46,
+    "x1": 0.92,
     "y1": 0.7,
-    "color": "#7E8A86",
-    "opacity": 0.7,
-    "wobble": 14,
-    "bloom": 2
+    "fill": "#B8DDB0",
+    "width": 5
    },
    {
-    "type": "ellipse",
-    "x0": 0.79,
+    "type": "blob",
+    "x0": 0.8,
     "y0": 0.52,
-    "x1": 0.88,
-    "y1": 0.66,
-    "color": "#6F7A78",
-    "opacity": 0.4,
-    "wobble": 10
+    "x1": 0.86,
+    "y1": 0.58,
+    "fill": "#CDE8C5",
+    "outline": false
    },
    {
-    "type": "paper_grain",
-    "strength": 0.07
+    "type": "boxes",
+    "x0": 0.278,
+    "y0": 0.318,
+    "cols": 6,
+    "rows": 5,
+    "cw": 0.012,
+    "ch": 0.018,
+    "gx": 0.0655,
+    "gy": 0.087,
+    "fill": "#FFFFFF",
+    "opacity": 0.55,
+    "outline": false,
+    "radius": 0.006
+   },
+   {
+    "type": "texture"
+   },
+   {
+    "type": "mongle_finish",
+    "glow": 0.25,
+    "lift": 0.04
    }
   ]
  },
@@ -189,17 +165,17 @@
    "type": "glow",
    "rect": [
     0.5825,
-    0.518,
+    0.53,
     0.6425,
-    0.593
+    0.6
    ],
-   "color": "#F3DDB0",
-   "flicker": 0.03,
+   "color": "#FFE3A3",
+   "flicker": 0.04,
    "rate": 0.8,
-   "strength": 0.4,
-   "spread": 1.2
+   "strength": 0.45,
+   "spread": 1.0
   }
  ],
  "actors": [],
- "vignette": 0.2
+ "style": "mongle"
 }

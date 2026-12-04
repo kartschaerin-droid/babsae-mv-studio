@@ -35,7 +35,8 @@ model: sonnet
 {
   "shot": N,
   "note": "한 줄 연출 요약",
-  "background": {"seed": 숫자, "ops": [ 수채화 붓질 목록 ]},
+  "style": "mongle",
+  "background": {"seed": 숫자, "ops": [ 몽글 붓질 목록 ]},
   "camera": [{"t":0,"zoom":1.0,"cx":0.5,"cy":0.5}, {"t":초,"zoom":1.06,"cx":..,"cy":..,"ease":"out"}],
   "actors": [{"hop":{"rate":2.6,"height":0.1}, "keys":[{"t":0,"pose":"side","flip":true,"x":0.2,"y":0.84,"h":0.34,"hopping":1}, ...]}],
   "fx": [{"type":"glow","rect":[x0,y0,x1,y1],"color":"#F3DDB0","flicker":0.03}, {"type":"particles","count":40,"color":"#FFFFFF","speed":1}],
@@ -43,9 +44,9 @@ model: sonnet
 }
 ```
 - 좌표는 모두 0~1 비율. `x,y` = 뱁새 **발밑 중심**, `h` = 화면 높이 대비 키. 길이(`duration`)는 시나리오에서 자동.
-- 붓질 종류: `gradient`(하늘·벽 그라데이션), `rect`, `ellipse`, `poly`(pts), `grid`(창문·책상 줄), `pencil`(색연필 선), `paper_grain`(마지막에).
-  옵션: `opacity`, `wobble`(가장자리 흔들림), `edge`(가장자리 짙어짐), `bloom`(번짐), `blend:"normal"`(어두운 면 위 밝은 빛).
-- 팔레트는 바이블 색만: 종이 #F7F2E8, 그늘 #D1C8CB/#D9D2DE, 회색 #8C8590/#BDB5BD, 하늘 #C9D6EA, 햇빛 #F3DDB0, 하늘색 #6B9ED3, 볼 #EFADB1.
+- 🫧 **화풍 = `01_bible/style_mongle.md` (몽글 v2) 필독.** 붓: `soft_gradient`, `box`(둥근 사각형+손그림 선), `boxes`(창·책 줄, `special`), `blob`(나무·구름), `shape`(다각형), `line`, 맨 끝 `mongle_finish`.
+  수채용 붓(`gradient`,`rect`,`grid`,`pencil`,`paper_grain`)은 쓰지 않는다. 예시: `04_shots/Shot_01/shot.json`, `05_postprod/engine_test/mongle_test.json`.
+- 팔레트는 style_mongle.md 표의 색만 쓴다.
 - 광원 방향·색은 직전 컷과 이어지게.
 
 ## 렌더
@@ -54,6 +55,10 @@ model: sonnet
 ```
 → `video_vK.mp4`(24fps 1920×1080, 그 구간 음원 포함)와 `stills_vK/`(처음·중간·끝 프레임).
 **스틸을 반드시 직접 Read로 열어 본다.** 겹침·잘림·빈 화면·캐릭터가 바닥에 안 붙음 등이 있으면 고쳐서 다시 렌더(최대 3번).
+
+## 다른 영상 AI용 프롬프트도 함께
+`prompt.md`의 `## Gemini 앱 프롬프트` 섹션(영문)을 계속 유지·갱신한다. 감독이 🎥 제작 탭에서 복사해 다른 영상 AI(Gemini·Sora·Kling 등)에 넣는다.
+화풍 문장은 몽글 화풍(영문 고정 블록은 `scripts/gemini_media.py`의 `MONGLE_STYLE_EN`)을 쓰고, 캐릭터 고정 블록 규칙은 그대로.
 
 ## 끝날 때
 1. `prompt.md`의 수정 이력에 이번 렌더(vK)와 바꾼 점을 한 줄 추가.

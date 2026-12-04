@@ -39,6 +39,8 @@ Avoid: redesigning the character, different proportions from the sheet, bigger h
 ## 7. 수정 이력
 - 1회차(2026-12-04): 최초 작성. 콘티 Shot_02 기준. 고정 블록은 gemini_prompt_pack 1-A·1-C·1-E·③ EN 원문 그대로.
 
+- 2회차(2026-12-04): 자체 엔진 렌더 video_v4.mp4 (v1~v3은 소품 위치·잘림 수정 과정). 4.27초 102프레임, 카메라 고정, 1.0초 우측 진입 폴짝 착지.
+
 ## Gemini 앱 프롬프트
 Create a 16:9 video, about 4 seconds, no dialogue, no on-screen text.
 Use the attached character sheet as the one and only design of the main character.

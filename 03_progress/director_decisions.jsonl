@@ -10,3 +10,5 @@
 {"time": "2026-12-04T10:53:39+09:00", "approval_id": "apv-20261204104535-9", "title": "Stage 3 · 전체 시나리오 PDF (타임코드 포함)", "shot": null, "decision": "approved", "note": ""}
 {"time": "2026-12-04T10:56:14+09:00", "approval_id": "apv-20261204104535-8", "title": "Stage 1 · 캐릭터 바이블 v4 (감독 캐릭터시트 기준 재작성)", "shot": null, "decision": "approved", "note": "감독 채팅 지시: \"그냥 캐릭터 바이블 이거로 픽스할게\" — 00_inputs/캐릭터시트.webp 를 최종 캐릭터로 고정"}
 {"time": "2026-12-04T11:00:29+09:00", "approval_id": "apv-20261204105800-11", "title": "Shot_01 · 새벽 오피스 외경 푸시인 (🔒 캐릭터 확정본 기준)", "shot": 1, "decision": "approved", "note": ""}
+{"time": "2026-12-04T11:17:34+09:00", "approval_id": "apv-20261204110218-12", "title": "Shot_02 · 빈 책상 위 안경·사원증 → 뱁새 착지 (🔒 캐릭터 확정본 기준)", "shot": 2, "decision": "approved", "note": ""}
+{"time": "2026-12-04T11:17:42+09:00", "approval_id": "apv-20261204111529-13", "title": "Shot_01 영상 v2 · 자체 엔진 렌더 (새벽 오피스 외경)", "shot": 1, "decision": "revision", "note": "질감이 별로야"}

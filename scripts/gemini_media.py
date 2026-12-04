@@ -104,6 +104,13 @@ def build_prompt(n=None, free=None):
               f"Style: {style}\nKeep the character identical to the reference sheet. No text, no guide lines.")
     return prompt, neg, dur
 
+MONGLE_STYLE_EN = ("Style: soft, squishy, cozy pastel picture-book 2D animation (\"mongle-mongle\" feel). Flat pastel color fills with no "
+    "texture, every shape rounded with soft corners, gentle hand-drawn outlines in warm brownish grey (#6B5651) that wobble "
+    "slightly, almost no shading, a soft dreamy glow over the whole frame, bright airy palette (cream #F4EEEA, lavender floor "
+    "#E9E3E8, sky #DCEBF6, mint #B8DDB0, pink #F4C9CF, warm light #FFE3A3), tiny white highlights on glass, cute small effect "
+    "marks (sweat drop, sparkle, little wavy trembling lines) when emotion is needed. No watercolor blotches, no paper grain, "
+    "no pencil texture, no dark vignette, no harsh shadows, no text.")
+
 
 def app_prompt(n):
     """Gemini 앱(gemini.google.com)에 그대로 붙여 넣을 영상 프롬프트.
@@ -111,8 +118,14 @@ def app_prompt(n):
     import re as _re
     spec = read(f"04_shots/Shot_{n:02d}/prompt.md") or ""
     m = _re.search(r"##\s*Gemini 앱 프롬프트\s*\n(.*?)(?=\n## |\Z)", spec, _re.S)
+    pack0 = read("01_bible/gemini_prompt_pack.md") or ""
+    m_e = _re.search(r"###\s*1-E\.[^\n]*\n+```\n(.*?)```", pack0, _re.S)
+    old_style = m_e.group(1).strip() if m_e else None
     if m and m.group(1).strip():
-        return m.group(1).strip().strip("`").strip(), "video-team"
+        txt = m.group(1).strip().strip("`").strip()
+        if old_style and old_style in txt:
+            txt = txt.replace(old_style, MONGLE_STYLE_EN)
+        return txt, "video-team"
     pack = read("01_bible/gemini_prompt_pack.md") or ""
     def blk(title):
         m = _re.search(r"###\s*" + _re.escape(title) + r"[^\n]*\n+```\n(.*?)```", pack, _re.S)
@@ -127,7 +140,7 @@ def app_prompt(n):
             f"Create a 16:9 video, about {sec} seconds, no dialogue, no on-screen text.\n"
             "Use the attached character sheet as the one and only design of the main character.",
             f"Scene: {row.get('action', '')} Mood: {row.get('emotion', '')}.",
-            a, c, e, (negm.group(1).strip() if negm else ""),
+            a, c, MONGLE_STYLE_EN, (negm.group(1).strip() if negm else ""),
             "If anything conflicts, the attached character sheet wins. Do not redesign, restyle or simplify the character."])), "auto"
     prompt, neg, dur = build_prompt(n)
     prompt = (prompt.replace(" (keep exactly as in the attached character sheet: same proportions and size)", "")

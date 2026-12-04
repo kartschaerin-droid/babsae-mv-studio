@@ -1,0 +1,38 @@
+{
+  "note": "엔진 테스트(컷 아님): 몽글 화풍 사무실에서 뱁새가 콩콩 걸어와 정면",
+  "style": "mongle",
+  "duration": 4.0,
+  "background": {"seed": 4, "ops": [
+    {"type": "soft_gradient", "y0": 0, "y1": 1, "top": "#F4EEEA", "bottom": "#EFE6E0"},
+    {"type": "box", "x0": -0.02, "y0": 0.74, "x1": 1.02, "y1": 1.05, "fill": "#E9E3E8", "radius": 0.0},
+    {"type": "box", "x0": 0.06, "y0": 0.12, "x1": 0.34, "y1": 0.52, "fill": "#DCEBF6", "radius": 0.015},
+    {"type": "line", "pts": [[0.2, 0.12], [0.2, 0.52]]},
+    {"type": "box", "x0": 0.09, "y0": 0.33, "x1": 0.14, "y1": 0.52, "fill": "#C9D7E6", "outline": false, "radius": 0.004},
+    {"type": "box", "x0": 0.15, "y0": 0.28, "x1": 0.18, "y1": 0.52, "fill": "#C9D7E6", "outline": false, "radius": 0.004},
+    {"type": "box", "x0": 0.42, "y0": 0.08, "x1": 0.62, "y1": 0.24, "fill": "#FFFFFF", "radius": 0.008},
+    {"type": "line", "pts": [[0.46, 0.14], [0.56, 0.14]], "width": 4},
+    {"type": "line", "pts": [[0.46, 0.18], [0.53, 0.18]], "width": 4},
+    {"type": "box", "x0": 0.7, "y0": 0.14, "x1": 0.96, "y1": 0.74, "fill": "#F3EEF0", "radius": 0.01},
+    {"type": "boxes", "x0": 0.72, "y0": 0.2, "cols": 5, "rows": 1, "cw": 0.03, "ch": 0.12, "gx": 0.012, "gy": 0, "fill": "#C9DCEB", "special": [[0, 1, "#F4C9CF"], [0, 3, "#D9D0EC"]], "radius": 0.004, "width": 4},
+    {"type": "line", "pts": [[0.7, 0.34], [0.96, 0.34]]},
+    {"type": "box", "x0": 0.73, "y0": 0.42, "x1": 0.84, "y1": 0.52, "fill": "#FFFFFF", "radius": 0.008},
+    {"type": "line", "pts": [[0.7, 0.56], [0.96, 0.56]]},
+    {"type": "box", "x0": 0.36, "y0": 0.58, "x1": 0.66, "y1": 0.63, "fill": "#F2E6DA", "radius": 0.01},
+    {"type": "box", "x0": 0.38, "y0": 0.63, "x1": 0.395, "y1": 0.76, "fill": "#E3D4C6", "radius": 0.004},
+    {"type": "box", "x0": 0.625, "y0": 0.63, "x1": 0.64, "y1": 0.76, "fill": "#E3D4C6", "radius": 0.004},
+    {"type": "box", "x0": 0.46, "y0": 0.42, "x1": 0.58, "y1": 0.55, "fill": "#8C8A92", "radius": 0.012},
+    {"type": "box", "x0": 0.505, "y0": 0.55, "x1": 0.535, "y1": 0.585, "fill": "#8C8A92", "radius": 0.004},
+    {"type": "mongle_finish", "glow": 0.22, "lift": 0.03}
+  ]},
+  "camera": [{"t": 0, "zoom": 1.0, "cx": 0.5, "cy": 0.52}, {"t": 4, "zoom": 1.07, "cx": 0.5, "cy": 0.56}],
+  "actors": [{
+    "hop": {"rate": 2.6, "height": 0.1},
+    "keys": [
+      {"t": 0.0, "pose": "side", "flip": true, "x": 0.1, "y": 0.86, "h": 0.32, "hopping": 1},
+      {"t": 2.2, "pose": "side", "flip": true, "x": 0.5, "y": 0.86, "h": 0.32, "hopping": 1, "ease": "linear"},
+      {"t": 2.4, "pose": "three_quarter", "flip": true, "hopping": 0},
+      {"t": 2.8, "pose": "front", "x": 0.5, "y": 0.86, "h": 0.32},
+      {"t": 3.4, "rot": 6}, {"t": 4.0, "rot": 0}
+    ]
+  }]
+}

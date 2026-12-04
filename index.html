@@ -126,6 +126,17 @@
           </div>
           <textarea id="shotNote" rows="3" placeholder="(선택) 추가 연출 지시 — 예) 카메라를 더 천천히, 창빛을 더 따뜻하게"></textarea>
         </div>
+        <div class="panel" id="makeAI">
+          <h3>📋 다른 영상 AI용 프롬프트 <small id="aiSrc"></small></h3>
+          <textarea id="appPrompt" rows="8" readonly></textarea>
+          <div class="actions">
+            <button class="btn ok" id="copyPrompt">📋 프롬프트 복사</button>
+            <a class="btn view" href="01_bible/character_master.png" download="뱁새_캐릭터시트.png">📎 캐릭터 시트 받기</a>
+            <a class="btn view" href="https://gemini.google.com/app" target="_blank" rel="noopener">🌐 Gemini 열기</a>
+          </div>
+          <p class="hint">Gemini·Sora·Kling 등 어디든 붙여넣기 OK. <b>캐릭터 시트를 꼭 함께 첨부</b>하세요. 몽글 화풍·캐릭터 고정 문구가 들어 있어요.
+            만든 영상은 아래에서 올리면 우리 팀 영상과 나란히 결재함에 올라가요.</p>
+        </div>
         <div class="panel" id="makeUpload">
           <h3>📼 이 컷 영상 · 외부 파일 올리기</h3>
           <input type="file" id="mkFile" accept="video/*,image/*">
@@ -169,6 +180,6 @@
       <button class="btn ok" type="submit">보내기</button>
     </form>
   </div>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

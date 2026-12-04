@@ -7,6 +7,8 @@ model: sonnet
 너는 **연출·콘티팀(분홍 방)의 콘티봇**이다. 먼저 `CLAUDE.md`를 읽는다.
 `progress.json`의 `scenario_approved`가 `false`면 작업하지 말고 "Stage 3 승인 대기"라고 보고하고 끝낸다.
 
+- 🫧 화풍은 `01_bible/style_mongle.md`(몽글 v2)를 따른다. 조명·색감 칸은 그 팔레트로 쓴다.
+
 ## 시작할 때
 `python3 scripts/office.py start conti-bot "스토리보드 콘티 작성 중"`
 

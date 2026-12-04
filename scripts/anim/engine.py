@@ -153,6 +153,129 @@ class Painter:
             kw2 = dict(kw); kw2.update(blend="normal", opacity=0.95)
             self.wash(self._shape_mask(lambda d: all_cells(d, [(r, c)])), col, **kw2)
 
+    # ───── 몽글 화풍 (감독 지시 2026-12-04: 종이 질감보다 몽글몽글한 분위기) ─────
+    # 납작한 파스텔 면 + 둥근 모서리 + 따뜻한 갈색의 살짝 떨리는 손그림 외곽선 + 부드러운 빛 번짐
+    LINE = "#6B5651"
+
+    def _wobble_pts(self, pts, amp=1.6, step=6):
+        """선을 잘게 나눈 뒤, 천천히 출렁이는(부드러운) 흔들림을 줘서 손으로 그은 듯하게."""
+        out = []
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = max(int(math.hypot(x1 - x0, y1 - y0) / step), 1)
+            out += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n)]
+        out.append(pts[-1])
+        P = np.array(out, np.float32)
+        noise = self.rng.normal(0, 1, P.shape).astype(np.float32)
+        noise = ndi.gaussian_filter1d(noise, 6, axis=0, mode="wrap")
+        noise = noise / (np.abs(noise).max() + 1e-6) * amp
+        return [tuple(p) for p in (P + noise)]
+
+    def _flat(self, mask_fn, fill, opacity, soft):
+        m = self._shape_mask(mask_fn)
+        if soft:
+            m = ndi.gaussian_filter(m, soft)
+        a = (m * opacity)[..., None]
+        self.img = self.img * (1 - a) + hexrgb(fill) * a
+
+    def _outline(self, pts, color, width, closed=True):
+        P = [self.px(x, y) for x, y in pts]
+        if closed:
+            P = P + [P[0]]
+        P = self._wobble_pts(P)
+        layer = Image.new("L", (self.w, self.h), 0)
+        d = ImageDraw.Draw(layer)
+        d.line(P, fill=255, width=width, joint="curve")
+        r = width / 2
+        for x, y in (P[0], P[-1]):
+            d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+        a = ndi.gaussian_filter(np.asarray(layer, np.float32) / 255.0, 0.7)[..., None] * 0.92
+        self.img = self.img * (1 - a) + hexrgb(color or self.LINE) * a
+
+    def box(self, x0, y0, x1, y1, fill, line=None, width=5, radius=0.012, opacity=1.0, soft=0.8, outline=True):
+        """둥근 사각형 면 + 손그림 외곽선."""
+        X0, Y0 = self.px(x0, y0); X1, Y1 = self.px(x1, y1)
+        R = radius * self.h
+        self._flat(lambda d: d.rounded_rectangle([X0, Y0, X1, Y1], radius=R, fill=255), fill, opacity, soft)
+        if outline:
+            k = radius * 0.6
+            pts = []
+            for cx, cy, a0 in ((x1 - k, y0 + k * self.w / self.h, -90), (x1 - k, y1 - k * self.w / self.h, 0),
+                               (x0 + k, y1 - k * self.w / self.h, 90), (x0 + k, y0 + k * self.w / self.h, 180)):
+                for da in range(0, 91, 15):
+                    t = math.radians(a0 + da)
+                    pts.append((cx + k * math.cos(t), cy + k * self.w / self.h * math.sin(t)))
+            self._outline(pts, line, width)
+
+    def blob(self, x0, y0, x1, y1, fill, line=None, width=5, opacity=1.0, soft=0.8, outline=True):
+        """동글동글한 타원 면(나무·구름·쿠션 등)."""
+        X0, Y0 = self.px(x0, y0); X1, Y1 = self.px(x1, y1)
+        self._flat(lambda d: d.ellipse([X0, Y0, X1, Y1], fill=255), fill, opacity, soft)
+        if outline:
+            cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+            pts = [(cx + rx * math.cos(t), cy + ry * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 48, endpoint=False)]
+            self._outline(pts, line, width)
+
+    def shape(self, pts, fill, line=None, width=4, opacity=1.0, soft=0.8, outline=True):
+        P = [self.px(x, y) for x, y in pts]
+        self._flat(lambda d: d.polygon(P, fill=255), fill, opacity, soft)
+        if outline:
+            self._outline(pts, line, width)
+
+    def line(self, pts, color=None, width=4):
+        self._outline(pts, color, width, closed=False)
+
+    def boxes(self, x0, y0, cols, rows, cw, ch, gx, gy, fill, special=None, **kw):
+        special = {(s[0], s[1]): s[2] for s in (special or [])}
+        for r in range(rows):
+            for c in range(cols):
+                xa, ya = x0 + c * (cw + gx), y0 + r * (ch + gy)
+                self.box(xa, ya, xa + cw, ya + ch, special.get((r, c), fill), **kw)
+
+    def fill_all(self, color, opacity=1.0):
+        self.img = self.img * (1 - opacity) + hexrgb(color) * opacity
+
+    def soft_gradient(self, y0, y1, top, bottom, opacity=1.0):
+        Y0, Y1 = int(y0 * self.h), int(y1 * self.h)
+        t = np.linspace(0, 1, max(Y1 - Y0, 1))[:, None, None]
+        c = hexrgb(top) * (1 - t) + hexrgb(bottom) * t
+        self.img[Y0:Y1] = self.img[Y0:Y1] * (1 - opacity) + c * opacity
+
+    def mongle_finish(self, glow=0.22, lift=0.05):
+        """몽글 마무리: 부드러운 빛 번짐 + 파스텔로 살짝 밝게."""
+        blur = ndi.gaussian_filter(self.img, (14, 14, 0))
+        self.img = self.img * (1 - glow) + np.maximum(self.img, blur) * glow
+        self.img = self.img * (1 - lift) + 255 * lift
+
+    def texture(self, mottle=0.06, grain=0.03, wet_edge=0.45, hatch=0.05, fiber=0.008, warm=0.04):
+        """수채+색연필 질감 마무리(옵션): 안료 얼룩·입자, 색 경계에 물감이 고이는 가장자리,
+        어두운 곳에 겹치는 색연필 해칭, 종이 섬유. 납작한 면을 '그림책 종이 위에 칠한' 느낌으로."""
+        h, w = self.h, self.w
+        img = self.img
+        # 1) 안료 얼룩(저주파) + 입자(고주파) — 곱하기로 자연스럽게
+        blot = (self.noise_lo - 0.5) * 0.9 + (self.noise_mid - 0.5) * 0.6
+        img = img * (1 + blot[..., None] * mottle * 2.0)
+        img = img * (1 + (self.noise_hi[..., None] - 0.5) * grain * 1.6)
+        # 2) 물감이 가장자리에 고이는 효과: 밝기 경계를 따라 살짝 짙게
+        lum = img.mean(axis=2)
+        gy, gx = np.gradient(ndi.gaussian_filter(lum, 1.6))
+        edge = np.clip(np.hypot(gx, gy) * 2.2, 0, 1)
+        edge = ndi.gaussian_filter(edge, 1.2)
+        img = img * (1 - edge[..., None] * wet_edge * 0.22)
+        # 3) 색연필 해칭: 대각선 줄무늬를 종이 결로 끊어서, 어두운 면에 더 많이
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        stripes = 0.5 + 0.5 * np.sin((xx * 0.8 + yy * 0.6) / 2.6 + (self.noise_lo - 0.5) * 14)
+        stripes = np.clip((stripes - 0.55) * 4, 0, 1) * np.clip(self.noise_hi * 1.5 - 0.25, 0, 1)
+        dark = np.clip((235 - ndi.gaussian_filter(lum, 3)) / 120, 0.15, 1)
+        hatch_a = (stripes * dark * hatch)[..., None]
+        img = img * (1 - hatch_a) + hexrgb("#6B5651") * hatch_a * 0.9
+        # 4) 종이 섬유(가로세로로 길게 늘인 잡음)
+        fib = ndi.gaussian_filter(self.rng.random((h, w)).astype(np.float32), (0.4, 5)) - \
+            ndi.gaussian_filter(self.rng.random((h, w)).astype(np.float32), (5, 0.4))
+        img = img * (1 + fib[..., None] * fiber * 9)
+        # 5) 따뜻한 종이색이 살짝 비침
+        img = img * (1 - warm) + img * hexrgb("#FFF4E0") / 255.0 * warm
+        self.img = img
+
     def paper_grain(self, strength=0.06):
         g = (self.noise_hi - 0.5) * strength * 0.6 + (self.noise_mid - 0.5) * strength * 0.5
         self.img = self.img * (1 + g[..., None])
@@ -276,8 +399,9 @@ def render(spec, out_path, stills_dir=None):
         world = Painter(WW, WH, bg.get("seed", 7)).run(bg.get("ops", []))
     world_img = Image.fromarray(world.astype(np.uint8))
     grain = Painter(W, H, 99)
-    grain_map = 1 + ((grain.noise_hi - 0.5) * 0.035 + (grain.noise_mid - 0.5) * 0.03)[..., None]
-    vig = vignette(W, H, spec.get("vignette", 0.18))
+    mongle = spec.get("style", "mongle") == "mongle"
+    grain_map = 1 + ((grain.noise_hi - 0.5) * (0.008 if mongle else 0.035) + (grain.noise_mid - 0.5) * (0.0 if mongle else 0.03))[..., None]
+    vig = vignette(W, H, spec.get("vignette", 0.06 if spec.get("style", "mongle") == "mongle" else 0.18))
 
     cam = spec.get("camera", [{"t": 0, "zoom": 1.0, "cx": 0.5, "cy": 0.5}])
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
