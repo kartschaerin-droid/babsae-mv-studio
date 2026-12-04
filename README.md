@@ -1,5 +1,7 @@
 # 🛰️ 뱁새 스테이션 — 「이곳에 남은 뱁새」 MV 스튜디오
 
+## [▶️ 지금 바로 실행하기 (클릭)](https://kartschaerin-droid.github.io/babsae-mv-studio/)
+
 2D 애니메이션 뮤직비디오 **「이곳에 남은 뱁새」**를 Claude Code AI 직원 8명이 만드는 스튜디오이자,
 그 진행 상황을 보여주는 **우주 정거장 픽셀 AI 오피스 웹페이지**예요.
 
