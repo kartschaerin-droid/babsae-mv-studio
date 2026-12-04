@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>뱁새 스테이션 AI 오피스</title>
+  <!-- 한글 픽셀 폰트: 갈무리(Galmuri) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon" id="brandIcon"></span>
+      <div>
+        <div class="brand-name" id="studioName">뱁새 스테이션</div>
+        <div class="brand-sub" id="studioSub">이곳에 남은 뱁새 · MV 제작 스튜디오</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="office" role="tab">🛰️ 오피스</button>
+      <button class="tab" data-view="director" role="tab">🎬 감독실 <span class="badge" id="tabBadge">0</span></button>
+      <button class="tab" data-view="results" role="tab">📂 결과물 <span class="badge new" id="newBadge"></span></button>
+      <button class="tab" data-view="make" role="tab">🎥 제작</button>
+      <button class="tab" data-view="dashboard" role="tab">📊 대시보드</button>
+    </nav>
+    <div class="stage-chip" id="stageChip">STAGE 1</div>
+  </header>
+
+  <!-- 서버 없이 파일을 바로 열었을 때 안내 -->
+  <div class="notice hidden" id="notice"></div>
+
+  <main>
+    <!-- 1) 오피스 -->
+    <section class="view active" id="view-office">
+      <div class="office-layout">
+        <div class="station" id="station">
+          <div class="station-hull">
+            <div class="rooms" id="rooms"></div>
+            <div class="corridor"><span>✦ 중앙 통로 · 감독실 방향 →</span></div>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="panel">
+            <h3>📮 감독실 승인 요청 <span class="count" id="pendingCount">0</span></h3>
+            <ul class="mini-approvals" id="miniApprovals"></ul>
+          </div>
+          <div class="panel">
+            <h3>📥 받은 원본 자료 <small>00_inputs</small></h3>
+            <ul class="inputs" id="inputList"></ul>
+          </div>
+          <div class="panel">
+            <h3>📝 오늘의 업무 로그</h3>
+            <ul class="logs" id="todayLogs"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2) 감독실(대표실) -->
+    <section class="view" id="view-director">
+      <div class="director-layout">
+        <div class="director-room">
+          <div class="porthole big"></div>
+          <div class="director-sign">DIRECTOR'S CABIN</div>
+          <div class="director-spot">
+            <div class="director-char" id="directorChar"></div>
+            <div class="director-desk">
+              <div class="desk-item script">콘티</div>
+              <div class="desk-item stamp">승인</div>
+              <div class="desk-item mug"></div>
+            </div>
+          </div>
+          <div class="director-progress" id="directorProgress"></div>
+        </div>
+        <div class="inbox">
+          <div class="inbox-head">
+            <h2>🗂️ 결재함</h2>
+            <div class="filters">
+              <button class="filter active" data-filter="pending">대기</button>
+              <button class="filter" data-filter="all">전체</button>
+            </div>
+          </div>
+          <div class="cards" id="approvalCards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 결과물 보관함: 직원들이 만든 파일을 바로 열어보기 -->
+    <section class="view" id="view-results">
+      <div class="results-layout">
+        <aside class="panel res-list">
+          <h3>📂 직원들이 만든 결과물</h3>
+          <p class="hint">새로 생긴 파일엔 <span class="newtag">NEW</span> 가 붙어요 · 5초마다 자동 갱신</p>
+          <div id="resultTree"></div>
+        </aside>
+        <div class="panel res-view">
+          <div class="res-head"><span id="resPath">← 왼쪽에서 파일을 골라주세요</span>
+            <a id="resOpen" class="hidden" target="_blank">새 창으로 열기 ↗</a></div>
+          <div class="res-decision hidden" id="resDecision"></div>
+          <div class="res-body" id="resBody"><p class="empty">아직 고른 파일이 없어요.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎥 제작: 비디오팀이 쓴 프롬프트로 Gemini 앱에서 영상 만들기 -->
+    <section class="view" id="view-make">
+      <div class="make-layout">
+        <div class="panel make-lock" id="makeLock" hidden>
+          <h3>🔒 아직 잠겨 있어요</h3>
+          <p>컷 콘티(Stage 4)를 감독님이 <b>승인</b>하면 비디오팀이 컷별 Gemini 프롬프트를 쓰고, 여기서 영상을 만들 수 있어요.</p>
+        </div>
+        <div class="panel" id="makeMain">
+          <h3>🎞️ 컷 고르기</h3>
+          <select id="shotSelect"></select>
+          <div class="shot-info" id="shotInfo"></div>
+        </div>
+        <div class="panel" id="makePrompt">
+          <h3>✍️ 비디오팀 프롬프트 <small id="promptSrc"></small></h3>
+          <textarea id="appPrompt" rows="9" readonly></textarea>
+          <div class="actions">
+            <button class="btn ok" id="copyPrompt">📋 프롬프트 복사</button>
+            <a class="btn view" id="openGemini" href="https://gemini.google.com/app" target="_blank" rel="noopener">🌐 Gemini 열기</a>
+          </div>
+          <p class="hint">① 복사 → ② Gemini 에 붙여넣고 보내기 → ③ 완성되면 다운로드 → ④ 아래에 올리기.
+            또는 💬 지령에 "Shot 3 영상 만들어" 라고 보내면 비디오팀이 직접 Gemini 에 입력해요.</p>
+        </div>
+        <div class="panel" id="makeUpload">
+          <h3>⬆️ 만든 영상 올리기</h3>
+          <input type="file" id="mkFile" accept="video/*,image/*">
+          <div class="actions"><button class="btn ok" id="mkUpload">이 컷에 올리고 결재 요청</button></div>
+          <ul class="jobs" id="shotFiles"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) 대시보드 -->
+    <section class="view" id="view-dashboard">
+      <div class="stat-row" id="statRow"></div>
+      <div class="dash-grid">
+        <div class="panel">
+          <h3>⚡ 직원별 에너지 사용량 <small id="usageSource"></small></h3>
+          <div id="energyBars"></div>
+        </div>
+        <div class="panel">
+          <h3>📅 이번 주 요일별 처리 업무</h3>
+          <div class="week-chart" id="weekChart"></div>
+          <p class="hint" id="weekHint"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="updatedAt">불러오는 중…</span> · data.json을 5초마다 다시 읽어요
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 💬 감독 → Claude 지령 채팅 -->
+  <button class="chat-fab" id="chatFab">💬 지령</button>
+  <div class="chat hidden" id="chat">
+    <div class="chat-head"><span>💬 Claude 에게 지령</span><button id="chatClose">✕</button></div>
+    <div class="chat-note">보낸 지령은 <b>10분 안에</b> 자동으로 처리되고 여기로 답장이 와요 (7시~자정).</div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <form class="chat-form" id="chatForm">
+      <textarea id="chatInput" rows="2" placeholder="예) 시나리오 40컷 이하로 줄여줘 / Shot 1 영상 만들어"></textarea>
+      <button class="btn ok" type="submit">보내기</button>
+    </form>
+  </div>
+  <script src="app.js?v=9"></script>
+</body>
+</html>

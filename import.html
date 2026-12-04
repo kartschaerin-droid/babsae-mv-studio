@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Gemini 영상 받는 중…</title>
+<body style="font-family:sans-serif;background:#0b1430;color:#5EE6C0;padding:30px">
+<p id="m">Gemini 영상을 기다리는 중…</p>
+<script>
+// gemini.google.com 창이 postMessage 로 보내준 영상(Blob)을 받아 오피스 서버에 저장해요
+const ALLOWED = "https://gemini.google.com";
+const m = document.getElementById("m");
+window.addEventListener("message", async (e) => {
+  if (e.origin !== ALLOWED || !e.data || !(e.data.blob instanceof Blob)) return;
+  const shot = parseInt(e.data.shot || 0, 10) || 0;
+  const kind = e.data.kind === "image" ? "image" : "video";
+  m.textContent = "받았어요 (" + Math.round(e.data.blob.size / 1024) + "KB). 저장 중…";
+  const r = await fetch(`/api/import?shot=${shot}&kind=${kind}`, { method: "POST", body: e.data.blob });
+  const j = await r.json().catch(() => ({}));
+  m.textContent = j.saved ? "✅ 저장 완료: " + j.saved + " — 감독실 결재함에 올렸어요." : "❌ 저장 실패";
+  e.source && e.source.postMessage({ saved: j.saved || null }, ALLOWED);
+});
+if (window.opener) window.opener.postMessage({ ready: true }, ALLOWED);
+</script>
+</body>

@@ -1,0 +1,186 @@
+{
+  "project": "이곳에 남은 뱁새",
+  "current_stage": "STAGE_5_SHOTS",
+  "bible_approved": false,
+  "audio_analysis_done": true,
+  "scenario_approved": true,
+  "storyboard_approved": true,
+  "current_locked_shot": 1,
+  "shots": [
+    {
+      "id": 1,
+      "status": "IN_PROGRESS",
+      "qc_status": "REJECT",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 2,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 3,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 4,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 5,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 6,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 7,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 8,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 9,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 10,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 11,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 12,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 13,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 14,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 15,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 16,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 17,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 18,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 19,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 20,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 21,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 22,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 23,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 24,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    },
+    {
+      "id": 25,
+      "status": "PENDING",
+      "qc_status": "NONE",
+      "revision_count": 0,
+      "approved_at": null
+    }
+  ]
+}

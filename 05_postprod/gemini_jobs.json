@@ -1,0 +1,42 @@
+[
+  {
+    "id": "job-0741492039",
+    "created_at": "2026-12-04T07:41:49+09:00",
+    "updated_at": "2026-12-04T07:41:50+09:00",
+    "kind": "video",
+    "shot": 1,
+    "label": "Shot_01",
+    "status": "error",
+    "message": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/veo-3.1-generate-preview is not found for API version v1beta, or is not supported for predictLongRunning. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+  },
+  {
+    "id": "job-test-img",
+    "created_at": "2026-12-04T07:43:25+09:00",
+    "updated_at": "2026-12-04T07:43:26+09:00",
+    "kind": "image",
+    "shot": 1,
+    "label": "Shot_01",
+    "status": "error",
+    "message": "사용 한도/결제 설정 문제예요 (Google AI Studio 결제 확인): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+  },
+  {
+    "id": "job-test-vid",
+    "created_at": "2026-12-04T07:43:40+09:00",
+    "updated_at": "2026-12-04T07:43:40+09:00",
+    "kind": "video",
+    "shot": 1,
+    "label": "Shot_01",
+    "status": "error",
+    "message": "이 API 키로는 영상(Veo) 모델을 쓸 수 없어요 — Google AI Studio 에서 '결제 설정'을 해서 유료 등급으로 올려야 영상이 열려요."
+  },
+  {
+    "id": "job-0747382961",
+    "created_at": "2026-12-04T07:47:38+09:00",
+    "updated_at": "2026-12-04T07:47:39+09:00",
+    "kind": "video",
+    "shot": 1,
+    "label": "Shot_01",
+    "status": "error",
+    "message": "이 API 키로는 영상(Veo) 모델을 쓸 수 없어요 — Google AI Studio 에서 '결제 설정'을 해서 유료 등급으로 올려야 영상이 열려요."
+  }
+]
